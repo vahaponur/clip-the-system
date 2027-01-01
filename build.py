@@ -163,7 +163,8 @@ def cmd(c):
 cmd.n = 0
 code = lambda s: f'<code class="p">{e(s)}</code>'
 step = lambda t, b: f"<li><h3>{t}</h3>{b}</li>"
-V3, AU = "~/Library/Audio/Plug-Ins/VST3", "~/Library/Audio/Plug-Ins/Components"
+PLUG = "~/Library/Audio/Plug-Ins"
+V3, AU = PLUG + "/VST3", PLUG + "/Components"
 
 def guide(k, p=None):
     s = p["systems"][k] if p else {"vst3": ".vst3", "au": ".component", "app": ".app"}
@@ -179,15 +180,21 @@ def guide(k, p=None):
         li += [f"<li><strong>Ableton Live, FL Studio, REAPER, Cubase and most others:</strong> the {code(s['vst3'])} file</li>"] if s.get("vst3") else []
         li += [f"<li><strong>No music program:</strong> the {code(s['app'])} file{'' if p else ', if the plugin comes with one'}</li>"] if s.get("app") else []
         out.append(step("Choose the file you need", f"<ul>{''.join(li)}</ul>"))
-        folders = (f"<p>For the {code(s['vst3'])} file:</p>{cmd(f'mkdir -p {V3} && open {V3}')}" if s.get("vst3") else "") + (f"<p>For the {code(s['au'])} file:</p>{cmd(f'mkdir -p {AU} && open {AU}')}" if s.get("au") else "")
+        into = [f"{code(n)} into the folder {code(d)}" for n, d in ((s.get("vst3"), "VST3"), (s.get("au"), "Components")) if n]
         out.append(step("Put it in the right place", (f"<p>Drag the {code(s['app'])} file into Applications.</p>" if s.get("app") else "") +
-            f"<p>For a plugin, open its folder first: press Command-Space, type Terminal, press Return, then paste one of these lines and press Return. A Finder window opens, and you drag the file into it.</p>{folders}"))
-        trust = '<div class="warn"><p>macOS blocks downloads that are not notarized by Apple. The line below lifts the block for one file. Only use it on files you got from this site.</p></div>'
+            f"<p>For a plugin, click the desktop, then press Shift-Command-G. Paste this line and press Return:</p>{cmd(PLUG)}"
+            f"<p>A Finder window opens. Drag {', and '.join(into)}. If a folder is missing, make a new one with exactly that name.</p>"))
+        trust = ('<p>macOS warns about downloads that Apple has not checked, because that check costs the maker money every year. Only allow files you got from this site.</p>'
+            '<ol><li>Open your music program, or the app. When the warning appears, close it. Do not choose Move to Trash.</li>'
+            '<li>Open System Settings, choose Privacy &amp; Security and scroll down to Security.</li>'
+            '<li>Click Open Anyway next to the name of the file, and enter your Mac password.</li>'
+            '<li>Restart your music program and rescan.</li></ol>')
         if p:
             at = [(s.get("vst3"), V3), (s.get("au"), AU), (s.get("app"), "/Applications")]
-            trust += "<p>Paste the line for the file you copied into Terminal.</p>" + "".join(f"<p>For the {code(n)} file:</p>{cmd(f'xattr -dr com.apple.quarantine {d}/{n}')}" for n, d in at if n)
+            last = "<p>Open the Terminal app, paste the line for the file you copied and press Return.</p>" + "".join(f"<p>For the {code(n)} file:</p>{cmd(f'xattr -dr com.apple.quarantine {d}/{n}')}" for n, d in at if n)
         else:
-            trust += f"<p>Copy this line into Terminal, but do not press Return yet. It ends with a space.</p>{cmd('xattr -dr com.apple.quarantine ')}<p>Now drag the plugin from its Finder window onto the Terminal window. Its location appears after the line. Press Return.</p>"
+            last = f"<p>Copy this line into the Terminal app, but do not press Return yet. It ends with a space.</p>{cmd('xattr -dr com.apple.quarantine ')}<p>Now drag the plugin from its Finder window onto the Terminal window. Its location appears after the line. Press Return.</p>"
+        trust += f"<details><summary>No Open Anyway button?</summary>{last}</details>"
         out.append(step("If macOS blocks it", trust))
     elif k == "win":
         what = f"the whole {code(s['vst3'])} folder" if p else f"the file or folder that ends in {code('.vst3')}"
