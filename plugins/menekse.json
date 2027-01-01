@@ -1,0 +1,75 @@
+{
+  "name": "Menekşe",
+  "kind": "instrument",
+  "type": "Acid bassline synthesizer",
+  "maker": "Asynced Labs",
+  "repo": "vahaponur/Menekse",
+  "summary": "Squelchy acid basslines in the style of the TB-303, with a built-in step sequencer.",
+  "intro": "An acid bassline synthesizer in the style of the TB-303, with its own sequencer. Free for macOS, Windows and Linux.",
+  "images": [
+    {
+      "file": "menekse-1600.webp",
+      "small": "menekse-800.webp",
+      "alt": "The Menekşe window: a purple panel with rows of knobs above a 16-step pattern"
+    },
+    {
+      "file": "menekse-browser-1600.webp",
+      "small": "menekse-browser-800.webp",
+      "alt": "The Menekşe preset list, with style and tone tags on the left",
+      "caption": "208 scenes, filtered by style, tone and use"
+    }
+  ],
+  "features": [
+    [
+      "Three ways to play",
+      "Play your own notes, use the built-in sequencer with 48 patterns of up to 64 steps, or hold a chord and let the arpeggiator turn it into a line."
+    ],
+    [
+      "208 scenes and 208 sounds",
+      "Search them by style, such as acid techno, psytrance, dub techno and electro, and mark your favorites."
+    ],
+    [
+      "Change the sound, keep the line",
+      "The SYNTHESIS list swaps only the sound. The notes that are playing stay as they are."
+    ],
+    [
+      "38 kinds of distortion",
+      "Plus reverb, EQ, delay, chorus and a limiter. Drag the effects to change their order."
+    ],
+    [
+      "New ideas on demand",
+      "A randomizer that follows your rules, and buttons that change the pattern while you hold them."
+    ],
+    [
+      "MIDI in and out",
+      "Drag a pattern onto a track as MIDI, or drop a .mid file in."
+    ]
+  ],
+  "notes": [
+    "Each download has the VST3 plugin and the standalone app, so you can try it without any music software. The macOS one also has the Audio Unit for Logic Pro and GarageBand.",
+    "In your music program it is listed as Menekse, by Asynced Labs.",
+    "It passes automatic tests on all three systems, but nobody has tried this version by hand inside a music program yet.",
+    "Every download is compiled in public by GitHub from the published source code, not on someone's own computer."
+  ],
+  "license": "GNU AGPL, version 3",
+  "notice": "Menekşe is an independent project. Roland and TB-303 are trademarks of their owner, who has no connection with Menekşe and has not endorsed it.",
+  "release": null,
+  "systems": {
+    "mac": {
+      "note": "macOS 11 or newer, Apple Silicon and Intel",
+      "vst3": "Menekse.vst3",
+      "au": "Menekse.component",
+      "app": "Menekse.app"
+    },
+    "win": {
+      "note": "Windows 10 or newer, 64-bit",
+      "vst3": "Menekse.vst3",
+      "app": "Menekse.exe"
+    },
+    "linux": {
+      "note": "64-bit, glibc 2.35 or newer",
+      "vst3": "Menekse.vst3",
+      "app": "Menekse"
+    }
+  }
+}

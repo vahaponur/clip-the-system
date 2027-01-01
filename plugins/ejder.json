@@ -1,0 +1,82 @@
+{
+  "name": "Ejder",
+  "kind": "effect",
+  "type": "Multiband distortion",
+  "maker": "Asynced Labs",
+  "repo": "vahaponur/Ejder",
+  "summary": "Splits a sound into up to six bands and distorts each one its own way.",
+  "intro": "Distortion that treats the low end, the middle and the top of a sound differently. Free for macOS, Windows and Linux.",
+  "images": [
+    {
+      "file": "ejder-1600.webp",
+      "small": "ejder-800.webp",
+      "alt": "The Ejder window: a spectrum split into four coloured bands, each with its own drive knob and distortion curve"
+    }
+  ],
+  "features": [
+    [
+      "Up to six bands",
+      "Split the sound where you like and distort each part on its own. Keep the sub clean while the top burns."
+    ],
+    [
+      "25 styles",
+      "Tube, tape, transformer, guitar amp, clipping, fuzz, foldback, bitcrushing and two that sound broken on purpose."
+    ],
+    [
+      "Movement",
+      "4 LFOs and 2 envelope followers. Drag one onto any knob and it starts to move."
+    ],
+    [
+      "Control per band",
+      "Drive, mix, level, feedback, gate or compression, tone, pan and width."
+    ],
+    [
+      "18 starting points",
+      "Factory presets for bass, drums, vocals, guitars and whole mixes."
+    ]
+  ],
+  "notes": [
+    "Each download has the VST3 plugin and the standalone app. The macOS one also has the Audio Unit for Logic Pro and GarageBand.",
+    "It passes automatic tests on all three systems, but nobody has tried it by hand inside a music program yet.",
+    "Every download is compiled in public by GitHub from the published source code, not on someone's own computer."
+  ],
+  "license": "GNU AGPL, version 3",
+  "release": {
+    "version": "1.0.1",
+    "files": {
+      "linux": {
+        "url": "https://github.com/vahaponur/Ejder/releases/download/v1.0.1/Ejder-1.0.1-Linux-x64.tar.gz",
+        "bytes": 9214040,
+        "sha256": "09a5dfb6f37168c8a0abdc5a02a34fcdf4db4eb341212689f1fe34236fcd8994"
+      },
+      "mac": {
+        "url": "https://github.com/vahaponur/Ejder/releases/download/v1.0.1/Ejder-1.0.1-macOS-universal.zip",
+        "bytes": 22321542,
+        "sha256": "9aa209345f69fc969e2818cd00c1d26d60bc71a6c96781834af8811149021953"
+      },
+      "win": {
+        "url": "https://github.com/vahaponur/Ejder/releases/download/v1.0.1/Ejder-1.0.1-Windows-x64.zip",
+        "bytes": 7995954,
+        "sha256": "5cf85d8663688715a5acb13c1e6e1b44d490706cda63e467fb34142b4e76e391"
+      }
+    }
+  },
+  "systems": {
+    "mac": {
+      "note": "macOS 11 or newer, Apple Silicon and Intel",
+      "vst3": "Ejder.vst3",
+      "au": "Ejder.component",
+      "app": "Ejder.app"
+    },
+    "win": {
+      "note": "Windows 10 or newer, 64-bit",
+      "vst3": "Ejder.vst3",
+      "app": "Ejder.exe"
+    },
+    "linux": {
+      "note": "64-bit, glibc 2.35 or newer",
+      "vst3": "Ejder.vst3",
+      "app": "Ejder"
+    }
+  }
+}

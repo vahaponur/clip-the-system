@@ -1,0 +1,82 @@
+{
+  "name": "Terazi",
+  "kind": "effect",
+  "type": "24-band equalizer",
+  "maker": "Asynced Labs",
+  "repo": "vahaponur/Terazi",
+  "summary": "Shape a sound by dragging points, or draw the curve you want in one stroke.",
+  "intro": "A clean equalizer with a large, direct display. Free for macOS, Windows and Linux.",
+  "images": [
+    {
+      "file": "terazi-1600.webp",
+      "small": "terazi-800.webp",
+      "alt": "The Terazi window: an EQ curve with six coloured points drawn over a live spectrum"
+    }
+  ],
+  "features": [
+    [
+      "Up to 24 bands",
+      "Double-click to add a point, then drag it. Bells, shelves, cuts, notches, band-pass and tilt."
+    ],
+    [
+      "Draw the curve",
+      "EQ Sketch turns one stroke of the mouse into as many as six bands."
+    ],
+    [
+      "Match another sound",
+      "EQ Match listens to your track and to a reference, then suggests the bands that bring them closer."
+    ],
+    [
+      "React to the music",
+      "Any band can work only when its part of the sound gets too loud. Spectral mode narrows that down to the frequencies that stick out."
+    ],
+    [
+      "Three ways to process",
+      "Zero Latency for recording and mixing, Natural Phase for analog-style phase, Linear Phase for mastering."
+    ]
+  ],
+  "notes": [
+    "Each download has the VST3 plugin and the standalone app. The macOS one also has the Audio Unit for Logic Pro and GarageBand.",
+    "It passes automatic tests on all three systems, but nobody has tried it by hand inside a music program yet.",
+    "Every download is compiled in public by GitHub from the published source code, not on someone's own computer."
+  ],
+  "license": "GNU AGPL, version 3",
+  "release": {
+    "version": "1.0.1",
+    "files": {
+      "linux": {
+        "url": "https://github.com/vahaponur/Terazi/releases/download/v1.0.1/Terazi-1.0.1-Linux-x64.tar.gz",
+        "bytes": 9766946,
+        "sha256": "7bb22d6e233bdfbb419fd582021cad4f893b078e56701b869d3c96fb522c53cc"
+      },
+      "mac": {
+        "url": "https://github.com/vahaponur/Terazi/releases/download/v1.0.1/Terazi-1.0.1-macOS-universal.zip",
+        "bytes": 24480091,
+        "sha256": "d429f2d33faad4cbe31a29cb3b2a6a55454821a5380905388b2446f2c228ca9b"
+      },
+      "win": {
+        "url": "https://github.com/vahaponur/Terazi/releases/download/v1.0.1/Terazi-1.0.1-Windows-x64.zip",
+        "bytes": 8490745,
+        "sha256": "c540e52788833d439b1ee9b0f6ce332c243de885ed9ec11151f43f36c01a464e"
+      }
+    }
+  },
+  "systems": {
+    "mac": {
+      "note": "macOS 11 or newer, Apple Silicon and Intel",
+      "vst3": "Terazi.vst3",
+      "au": "Terazi.component",
+      "app": "Terazi.app"
+    },
+    "win": {
+      "note": "Windows 10 or newer, 64-bit",
+      "vst3": "Terazi.vst3",
+      "app": "Terazi.exe"
+    },
+    "linux": {
+      "note": "64-bit, glibc 2.35 or newer",
+      "vst3": "Terazi.vst3",
+      "app": "Terazi"
+    }
+  }
+}

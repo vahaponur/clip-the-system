@@ -1,0 +1,37 @@
+{
+  "name": "Plugin name",
+  "kind": "instrument, effect or midi",
+  "type": "What it is, in two or three words",
+  "maker": "Who made it",
+  "repo": "owner/repository",
+  "summary": "One or two plain sentences for the catalog card.",
+  "intro": "One or two sentences for the top of its own page.",
+  "images": [
+    {
+      "file": "a PNG or WebP in site/assets/img",
+      "alt": "What the picture shows"
+    }
+  ],
+  "features": [
+    [
+      "Short heading",
+      "What it does for the person using it."
+    ]
+  ],
+  "notes": [
+    "What is in the download, and what has or has not been tested."
+  ],
+  "license": "Name of the license",
+  "release": null,
+  "systems": {
+    "mac": {
+      "note": "macOS 11 or newer",
+      "vst3": "Name.vst3",
+      "au": "Name.component"
+    },
+    "win": {
+      "note": "64-bit",
+      "vst3": "Name.vst3"
+    }
+  }
+}

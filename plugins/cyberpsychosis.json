@@ -1,0 +1,93 @@
+{
+  "name": "Cyberpsychosis",
+  "kind": "instrument",
+  "type": "Synthesizer",
+  "maker": "Asynced Labs",
+  "repo": "vahaponur/Cyberpsychosis",
+  "summary": "Industrial, cyberpunk and horror sounds. Hold one note and it plays a whole riff in that key.",
+  "intro": "A loud synthesizer for industrial metal, cyberpunk and horror sounds. Free for macOS, Windows and Linux.",
+  "images": [
+    {
+      "file": "cyberpsychosis-1600.webp",
+      "small": "cyberpsychosis-800.webp",
+      "alt": "The Cyberpsychosis window: neon knobs for two oscillators, a filter curve, envelopes, effects and a 16-step sequencer"
+    },
+    {
+      "file": "cyberpsychosis-hell-1600.webp",
+      "small": "cyberpsychosis-hell-800.webp",
+      "alt": "The same Cyberpsychosis window in its red, amber and green HELL theme",
+      "caption": "The HELL theme, one click away from NEON"
+    }
+  ],
+  "features": [
+    [
+      "One note, one riff",
+      "The 16-step sequencer takes its key from the note you hold, so a few long notes become a full bassline. There are 10 scales and 9 patterns to start from."
+    ],
+    [
+      "20 sounds and 22 clips",
+      "Riffs, melodies, pads, basslines, chords and percussion. Play them inside the plugin or drag them onto a track as MIDI."
+    ],
+    [
+      "You can see the sound",
+      "Drag the filter curve and the envelope shapes directly. When something is moving a knob, you see it move."
+    ],
+    [
+      "The PSYCHOSIS knob",
+      "One control that pushes wavefolding, FM, resonance, distortion, bitcrushing and pitch drift all at once."
+    ],
+    [
+      "Six effects",
+      "Distortion, bitcrusher, chorus, delay, reverb and a sidechain-style pump, in that order."
+    ],
+    [
+      "Under the hood",
+      "Two oscillators with up to 7 unison voices each, a sub, noise, ladder and Polivoks-style filters, 2 envelopes, 2 LFOs, an arpeggiator and 8-voice polyphony."
+    ]
+  ],
+  "notes": [
+    "Each download has the VST3 plugin and the standalone app, so you can try it without any music software. The macOS one also has the Audio Unit for Logic Pro and GarageBand.",
+    "It was developed and tested on Apple Silicon. The Windows and Linux versions have not been tested inside a music program yet, and the macOS one has not been tested on an Intel Mac.",
+    "Every download is compiled in public by GitHub from the published source code, not on someone's own computer."
+  ],
+  "license": "GNU AGPL, version 3",
+  "notice": "Cyberpsychosis is an unofficial, fan-made project. It is not affiliated with or endorsed by id Software, Bethesda, CD PROJEKT RED or any other rights holder. Names that refer to DOOM and Cyberpunk 2077 belong to their owners.",
+  "release": {
+    "version": "1.3.1",
+    "files": {
+      "linux": {
+        "url": "https://github.com/vahaponur/Cyberpsychosis/releases/download/v1.3.1/Cyberpsychosis-1.3.1-Linux-x64.tar.gz",
+        "bytes": 5097416,
+        "sha256": "c9cab66c310606c9d886e7b92d6338672661ea564cc237ebedc2b072d0fa322a"
+      },
+      "mac": {
+        "url": "https://github.com/vahaponur/Cyberpsychosis/releases/download/v1.3.1/Cyberpsychosis-1.3.1-macOS-universal.zip",
+        "bytes": 11690130,
+        "sha256": "91563b6e1a8be5ddae16327c565c1e9976490c24b249b4cc4ebbdcefe2a222a1"
+      },
+      "win": {
+        "url": "https://github.com/vahaponur/Cyberpsychosis/releases/download/v1.3.1/Cyberpsychosis-1.3.1-Windows-x64.zip",
+        "bytes": 6594641,
+        "sha256": "831c986d695dddbbd6f7d6d73a7f1552572b9305e716301e06b605ba97b46b2d"
+      }
+    }
+  },
+  "systems": {
+    "mac": {
+      "note": "macOS 11 or newer, Apple Silicon and Intel",
+      "vst3": "Cyberpsychosis.vst3",
+      "au": "Cyberpsychosis.component",
+      "app": "Cyberpsychosis.app"
+    },
+    "win": {
+      "note": "64-bit",
+      "vst3": "Cyberpsychosis.vst3",
+      "app": "Cyberpsychosis.exe"
+    },
+    "linux": {
+      "note": "64-bit",
+      "vst3": "Cyberpsychosis.vst3",
+      "app": "Cyberpsychosis"
+    }
+  }
+}
