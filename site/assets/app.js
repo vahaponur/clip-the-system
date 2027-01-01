@@ -73,12 +73,13 @@ if (bar) {
 /* ---- newer releases: the page already has working links, this only refreshes them ---- */
 const kinds = [['mac', /mac|osx|darwin/i], ['win', /win/i], ['linux', /linux/i]];
 const latest = async repo => {
-  const key = 'rel3-' + repo;
+  const key = 'rel4-' + repo;
   try { const c = JSON.parse(localStorage.getItem(key)); if (c && Date.now() - c.t < 18e5) return c.r; } catch {}
   const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=10`);
   if (!res.ok) return null;
   const rel = (await res.json()).find(r => !r.draft && !r.prerelease), files = {};
-  for (const a of rel?.assets ?? []) {
+  const byHand = a => !/\.(pkg|exe|msi)$/i.test(a.name);   // an installer is easier than an archive
+  for (const a of [...(rel?.assets ?? [])].sort((a, b) => byHand(a) - byHand(b))) {
     if (!/\.(zip|dmg|pkg|exe|msi|tar\.gz|tgz)$/i.test(a.name) || !a.browser_download_url.startsWith(`https://github.com/${repo}/`)) continue;
     const k = kinds.find(([, re]) => re.test(a.name))?.[0];
     if (k && !files[k]) files[k] = {url: a.browser_download_url, size: a.size, hash: (a.digest || '').replace('sha256:', '')};

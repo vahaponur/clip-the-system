@@ -46,7 +46,7 @@
     ]
   ],
   "notes": [
-    "Each download has the VST3 plugin and the standalone app, so you can try it without any music software. The macOS one also has the Audio Unit for Logic Pro and GarageBand.",
+    "You get the VST3 plugin, and Menekse as an app that runs on its own, so you can try it without any music software. The Mac installer also brings the Audio Unit for Logic Pro and GarageBand.",
     "In your music program it is listed as Menekse, by Asynced Labs.",
     "It passes automatic tests on all three systems, but nobody has tried this version by hand inside a music program yet.",
     "Every download is compiled in public by GitHub from the published source code, not on someone's own computer."

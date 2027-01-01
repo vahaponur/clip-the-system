@@ -36,7 +36,7 @@
     ]
   ],
   "notes": [
-    "Each download has the VST3 plugin and the standalone app. The macOS one also has the Audio Unit for Logic Pro and GarageBand.",
+    "You get the VST3 plugin. The Mac installer also brings the Audio Unit for Logic Pro and GarageBand.",
     "It passes automatic tests on all three systems, but nobody has tried it by hand inside a music program yet.",
     "Every download is compiled in public by GitHub from the published source code, not on someone's own computer."
   ],

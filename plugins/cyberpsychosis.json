@@ -46,29 +46,29 @@
     ]
   ],
   "notes": [
-    "Each download has the VST3 plugin and the standalone app, so you can try it without any music software. The macOS one also has the Audio Unit for Logic Pro and GarageBand.",
+    "You get the VST3 plugin, and Cyberpsychosis as an app that runs on its own, so you can try it without any music software. The Mac installer also brings the Audio Unit for Logic Pro and GarageBand.",
     "It was developed and tested on Apple Silicon. The Windows and Linux versions have not been tested inside a music program yet, and the macOS one has not been tested on an Intel Mac.",
     "Every download is compiled in public by GitHub from the published source code, not on someone's own computer."
   ],
   "license": "GNU AGPL, version 3",
   "notice": "Cyberpsychosis is an unofficial, fan-made project. It is not affiliated with or endorsed by id Software, Bethesda, CD PROJEKT RED or any other rights holder. Names that refer to DOOM and Cyberpunk 2077 belong to their owners.",
   "release": {
-    "version": "1.3.1",
+    "version": "1.3.2",
     "files": {
-      "linux": {
-        "url": "https://github.com/vahaponur/Cyberpsychosis/releases/download/v1.3.1/Cyberpsychosis-1.3.1-Linux-x64.tar.gz",
-        "bytes": 5097416,
-        "sha256": "c9cab66c310606c9d886e7b92d6338672661ea564cc237ebedc2b072d0fa322a"
-      },
       "mac": {
-        "url": "https://github.com/vahaponur/Cyberpsychosis/releases/download/v1.3.1/Cyberpsychosis-1.3.1-macOS-universal.zip",
-        "bytes": 11690130,
-        "sha256": "91563b6e1a8be5ddae16327c565c1e9976490c24b249b4cc4ebbdcefe2a222a1"
+        "url": "https://github.com/vahaponur/Cyberpsychosis/releases/download/v1.3.2/Cyberpsychosis-1.3.2-macOS-installer.pkg",
+        "bytes": 11682620,
+        "sha256": "0f62cf5d48f5d4849f73b33459a3c1512ce5182721c4da17f19338795b3025f6"
       },
       "win": {
-        "url": "https://github.com/vahaponur/Cyberpsychosis/releases/download/v1.3.1/Cyberpsychosis-1.3.1-Windows-x64.zip",
-        "bytes": 6594641,
-        "sha256": "831c986d695dddbbd6f7d6d73a7f1552572b9305e716301e06b605ba97b46b2d"
+        "url": "https://github.com/vahaponur/Cyberpsychosis/releases/download/v1.3.2/Cyberpsychosis-1.3.2-Windows-installer.exe",
+        "bytes": 5151994,
+        "sha256": "4a82a61d93652c5eb24b7dbb45c963b46b82d86e6992589a825f31b9dcd0a902"
+      },
+      "linux": {
+        "url": "https://github.com/vahaponur/Cyberpsychosis/releases/download/v1.3.2/Cyberpsychosis-1.3.2-Linux-x64.tar.gz",
+        "bytes": 5097418,
+        "sha256": "d9636b2e1c1fd39669f1c7a72765b549089519e81801368cc906f9f852c4eb28"
       }
     }
   },

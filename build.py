@@ -14,6 +14,7 @@ HOME_MAX = 9      # the front page shows this many, then links to the full catal
 SEARCH_FROM = 9   # a search field appears once the catalog has this many plugins
 KINDS = {"instrument": "Instruments", "effect": "Effects", "midi": "MIDI tools"}
 OS = {"mac": "macOS", "win": "Windows", "linux": "Linux"}
+EASY = re.compile(r"\.(pkg|exe|msi)$", re.I)   # an installer: double-click it, and it copies the plugin by itself
 MATCH = {"mac": r"mac|osx|darwin", "win": r"win", "linux": r"linux"}
 e = lambda s: html.escape(str(s), quote=True)
 mb = lambda n: f"{n / 1048576:.1f} MB"
@@ -24,7 +25,7 @@ def newest(repo):
     with urllib.request.urlopen(req, timeout=20) as r:
         rel = next((x for x in json.load(r) if not x["draft"] and not x["prerelease"]), None)
     files = {}
-    for a in rel["assets"] if rel else []:
+    for a in sorted(rel["assets"], key=lambda a: not EASY.search(a["name"])) if rel else []:
         if re.search(r"\.(zip|dmg|pkg|exe|msi|tar\.gz|tgz)$", a["name"], re.I):
             k = next((k for k, m in MATCH.items() if re.search(m, a["name"], re.I)), None)
             if k and k not in files:
@@ -166,7 +167,47 @@ step = lambda t, b: f"<li><h3>{t}</h3>{b}</li>"
 PLUG = "~/Library/Audio/Plug-Ins"
 V3, AU = PLUG + "/VST3", PLUG + "/Components"
 
+def easy(k, p=None):
+    return any(k in files(q) and EASY.search(files(q)[k]["url"]) for q in ([p] if p else PLUGINS) if files(q))
+
 def guide(k, p=None):
+    return installer(k, p) if easy(k, p) else by_hand(k, p)
+
+def check(k, p):
+    f = files(p)[k] if p else None
+    if not f or not f["sha256"]: return ""
+    tool = {"mac": "shasum -a 256 {}", "win": "certutil -hashfile {} SHA256", "linux": "sha256sum {}"}[k]
+    return f"""<p>This step is optional. It proves that your download is the one that was published. Run this in the folder you downloaded to:</p>{cmd(tool.format(f['url'].split('/')[-1]))}
+<p data-hash="{k}">For version {e(p['release']['version'])} the result must be {code(f['sha256'])}</p>"""
+
+def installer(k, p=None):
+    name = e(p["name"]) if p else "the plugin"
+    get = (f'<p data-files="{p["slug"]}"><span data-os="{k}"><a class="btn" href="{e(files(p)[k]["url"])}">Download for {OS[k]}</a> <span class="meta">&nbsp;<span data-size>{mb(files(p)[k]["bytes"])}</span></span></span></p>'
+           if p else f'<p>Pick a plugin from the <a href="@/plugins/">catalog</a> and download the {OS[k]} file.</p>')
+    only = "Only do this with files you got from this site."
+    if k == "mac":
+        out = [step("Download it", get),
+            step("Open the file", "<p>Double-click it in your Downloads folder. Your Mac says that it was not opened. That is normal here. Click <strong>Done</strong>.</p>"),
+            step("Allow it, once", "<p>Open <strong>System Settings</strong> and choose <strong>Privacy &amp; Security</strong>. Scroll down until you see the name of the file, and click <strong>Open Anyway</strong>. Enter your Mac password.</p>"
+                f'<p class="meta">Your Mac asks because the maker of a free plugin has not paid Apple for its yearly certificate. {only}</p>'),
+            step("Install it", "<p>Click <strong>Continue</strong>, then <strong>Install</strong>. Everything goes to the right place by itself.</p>")]
+        alone = "press Command-Space, type {} and press Return"
+    else:
+        out = [step("Download it", get + "<p>If your browser warns you about the file, choose <strong>Keep</strong>.</p>"),
+            step("Open the file", "<p>Double-click it in your Downloads folder. If you see “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. Click <strong>Yes</strong> when Windows asks for permission.</p>"
+                f'<p class="meta">Windows asks because the maker of a free plugin has not paid for a certificate. {only}</p>'),
+            step("Install it", "<p>Click <strong>Install</strong>, then <strong>Finish</strong>. Everything goes to the right place by itself.</p>")]
+        alone = "open {} from the Start menu"
+    track = {"instrument": "an instrument track", "effect": "a track that already has sound on it", "midi": "a MIDI track"}
+    play = (f"<p>Open your music program and load {name} on {track[p['kind']]}.</p>" if p else "<p>Open your music program. Put an instrument on an instrument track, and an effect on a track that already has sound on it.</p>")
+    if p and p["kind"] == "instrument" and p["systems"][k].get("app"):
+        play += f"<p>No music program? {alone.format(e(p['systems'][k]['app'].rsplit('.', 1)[0]))[0].upper() + alone.format(e(p['systems'][k]['app'].rsplit('.', 1)[0]))[1:]}.</p>"
+    out.append(step("Play", play))
+    more = (f"<details><summary>Check the file first, if you want to be sure</summary>{check(k, p)}</details>" if p and files(p)[k]["sha256"] else
+            "" if p else f"<details><summary>You got a .zip file?</summary><p>Some makers have no installer. Then you copy the plugin by hand.</p>{by_hand(k)}</details>")
+    return f'<ol class="how num">{"".join(out)}</ol>{more}'
+
+def by_hand(k, p=None):
     s = p["systems"][k] if p else {"vst3": ".vst3", "au": ".component", "app": ".app"}
     f = files(p)[k] if p else None
     warn = f'<div class="warn"><p>{e(s["warning"])}</p></div>' if s.get("warning") else ""
@@ -207,9 +248,7 @@ def guide(k, p=None):
     out.append(step("Rescan and play", "<p>Restart your music program, or use its rescan button. " +
         (f"Then load {e(p['name'])} on {track[p['kind']]}.</p>" if p else "Instruments go on an instrument track. Effects go on a track that already has sound on it.</p>")))
     if p and f["sha256"]:
-        tool = {"mac": "shasum -a 256 {}", "win": "certutil -hashfile {} SHA256", "linux": "sha256sum {}"}[k]
-        out.append(step("Check the file, if you want to be sure", f"""<p>This step is optional. It proves that your download is the one that was published. Run this in the folder you downloaded to:</p>{cmd(tool.format(f['url'].split('/')[-1]))}
-<p data-hash="{k}">For version {e(p['release']['version'])} the result must be {code(f['sha256'])}</p>"""))
+        out.append(step("Check the file, if you want to be sure", check(k, p)))
     return f'{warn}<ol class="how">{"".join(out)}</ol>'
 
 def install(path, title, lead, p=None):
@@ -218,13 +257,16 @@ def install(path, title, lead, p=None):
     tabs = "".join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="{k}">{OS[k]}</button>' for k in ks)
     panels = "".join(f'<section role="tabpanel" id="{k}" aria-labelledby="tab-{k}"><h2 style="margin-top:36px">{OS[k]}</h2>{guide(k, p)}</section>' for k in ks)
     exact = "".join(f'<li><a href="@/plugins/{q["slug"]}/install/">{e(q["name"])}</a></li>' for q in PLUGINS if files(q))
-    side = "" if p else f'<h3>Exact steps</h3><p>These plugins have their own guide, with every line ready to copy:</p><ul class="plain">{exact}</ul>'
+    side = "" if p else f'<h3>Exact steps</h3><p>These plugins have their own guide, with the download right there:</p><ul class="plain">{exact}</ul>'
+    simple = easy("mac", p) or easy("win", p)
+    lost = ("<h3>It does not show up?</h3><p>Close your music program and open it again. If the plugin is still missing, scan for plugins in the settings of your music program.</p>"
+            f"<h3>Remove it</h3><p>On Windows, open Settings, choose Apps and uninstall it there. On a Mac, delete the plugin from the folders VST3 and Components in {code(PLUG)}.</p>" if simple else
+            "<h3>It does not show up?</h3><p>Check that you copied the right type of file for your program, and that it sits directly in the plugin folder. Then rescan.</p><h3>Remove it</h3><p>Delete the file you copied.</p>")
     help_ = f'<p><a href="https://github.com/{e(p["repo"])}/issues">Report the problem</a> with your system and music program. This needs a free GitHub account.</p>' if p else "<p>Each plugin's page has a link for reporting a problem to its maker.</p>"
     page(path, f"{title}: Clip the System", lead, f"""
 <div class="red head"{f' data-page="{p["slug"]}" data-repo="{e(p["repo"])}"' if p else ''}><h1 class="small">{e(title)}</h1><p class="lead">{e(lead)}</p></div>
 <section class="band paper"><div class="in two"><div><div class="tabs" role="tablist" aria-label="Your system" hidden>{tabs}</div>{panels}</div>
-<aside class="box">{side}<h3>It does not show up?</h3><p>Check that you copied the right type of file for your program, and that it sits directly in the plugin folder. Then rescan.</p>
-<h3>Remove it</h3><p>Delete the file you copied.</p><h3>Still stuck?</h3>{help_}</aside></div></section>""", "" if p else "install/")
+<aside class="box">{side}{lost}<h3>Still stuck?</h3>{help_}</aside></div></section>""", "" if p else "install/")
 
 # ------------------------------------------------------------------ pages
 PLUGINS = load()
@@ -269,8 +311,7 @@ page("index.html", "Clip the System: free music plugins",
 <h2>From download to first sound</h2>
 <ol class="steps">
 <li><h3>Pick a plugin</h3><p>Choose one that is ready for your computer. The file downloads directly, and there is nothing to sign up for.</p></li>
-<li><h3>Copy one file</h3><p>Move the plugin into the folder where music programs look for plugins. The guide shows you where that is.</p></li>
-<li><h3>Rescan and play</h3><p>Ask your music program to scan for plugins again, then load it on a track.</p></li>
+{"<li><h3>Open the file</h3><p>The installer puts everything in the right place. Your computer warns you once, and the guide shows what to click.</p></li><li><h3>Play</h3><p>Open your music program and load the plugin on a track.</p></li>" if easy("mac") and easy("win") else "<li><h3>Copy one file</h3><p>Move the plugin into the folder where music programs look for plugins. The guide shows you where that is.</p></li><li><h3>Rescan and play</h3><p>Ask your music program to scan for plugins again, then load it on a track.</p></li>"}
 </ol>
 <a class="btn" href="@/install/">Open the install guide</a>
 </div></section>
@@ -309,8 +350,8 @@ for p in PLUGINS:
 <h3>About</h3><p>Made by {e(p['maker'])}. {e(p['license'])}.</p><ul class="plain"><li><a href="https://github.com/{e(p['repo'])}">Source code</a></li><li><a href="https://github.com/{e(p['repo'])}/issues">Report a problem</a></li></ul>
 {f'<p class="meta">{e(p["notice"])}</p>' if p.get('notice') else ''}</aside></div></section>{rest}{demo}{also}""")
     if ready:
-        install(d + "install/index.html", f"Install {p['name']}", "It takes a few minutes, and every line you need is here to copy.", p)
+        install(d + "install/index.html", f"Install {p['name']}", "Download it, open it, install it. No technical knowledge needed." if easy("mac", p) and easy("win", p) else "It takes a few minutes, and every line you need is here to copy.", p)
 
-install("install/index.html", "Install a plugin", "The steps are the same for every plugin: download it, copy one file, then rescan.")
+install("install/index.html", "Install a plugin", "The steps are the same for every plugin: download it, open it, install it." if easy("mac") and easy("win") else "The steps are the same for every plugin: download it, copy one file, then rescan.")
 page("404.html", "Page not found: Clip the System", "This page does not exist.", '<div class="red head"><h1 class="small">Nothing here</h1><p class="lead">This page does not exist.</p><p style="margin-top:24px"><a class="btn" href="@/plugins/">See all plugins</a></p></div>')
 print(f"{len(PLUGINS)} plugins, {sum(bool(files(p)) for p in PLUGINS)} ready to download, {len(list(OUT.rglob('*.html')))} pages")

@@ -121,6 +121,7 @@ footer p+p{margin-top:12px}footer ul{list-style:none;padding:0}footer li a{displ
 .box p{margin-top:10px}
 .how{padding:0;margin:28px 0 0;list-style:none;display:grid;gap:30px}
 .how>li{border-top:4px solid var(--black);padding-top:16px}.how p,.how ul,.how ol{margin-top:10px;max-width:42em}
+.num{counter-reset:n}.num>li{counter-increment:n}.num>li>h3::before{content:counter(n) ". "}.num+details{margin-top:30px}.num+details .how{margin-top:0;padding-bottom:20px}
 .how ul,.how ol{padding-left:1.4em}.how details{margin-top:18px}.how details p{margin-top:0;padding-bottom:10px}.how details .cmd{margin-bottom:16px}.how li li{margin-top:6px}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .tabs button{min-height:52px;padding:10px 22px;border:3px solid var(--black);background:none;font:800 18px Archivo,Arial,sans-serif;color:var(--black);cursor:pointer}
