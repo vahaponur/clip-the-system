@@ -53,7 +53,26 @@
   ],
   "license": "GNU AGPL, version 3",
   "notice": "Menekşe is an independent project. Roland and TB-303 are trademarks of their owner, who has no connection with Menekşe and has not endorsed it.",
-  "release": null,
+  "release": {
+    "version": "3.0.1",
+    "files": {
+      "linux": {
+        "url": "https://github.com/vahaponur/Menekse/releases/download/v3.0.1/Menekse-3.0.1-Linux-x64.tar.gz",
+        "bytes": 10052393,
+        "sha256": "9e092d6d6d685e2fbb9235d4479eb5f425ba030865ba66e2561f17c56e8b5ee8"
+      },
+      "mac": {
+        "url": "https://github.com/vahaponur/Menekse/releases/download/v3.0.1/Menekse-3.0.1-macOS-universal.zip",
+        "bytes": 13584032,
+        "sha256": "46a3889cd2ee0c93a3c3f70181cec0db95acb1bc535e47b81dcfb5309ee438ba"
+      },
+      "win": {
+        "url": "https://github.com/vahaponur/Menekse/releases/download/v3.0.1/Menekse-3.0.1-Windows-x64.zip",
+        "bytes": 8511647,
+        "sha256": "32878bff631ab59193672e55d5096656832f51d35d56ec1d2dd0e778793c29c7"
+      }
+    }
+  },
   "systems": {
     "mac": {
       "note": "macOS 11 or newer, Apple Silicon and Intel",
