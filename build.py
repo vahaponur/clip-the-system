@@ -187,7 +187,7 @@ def installer(k, p=None):
     only = "Only do this with files you got from this site."
     if k == "mac":
         out = [step("Download it", get),
-            step("Open the file", "<p>Double-click it in your Downloads folder. Your Mac says that it was not opened. That is normal here. Click <strong>Done</strong>.</p>"),
+            step("Open the file", "<p>Double-click it in your Downloads folder. Your Mac says that it was not opened. That is normal here. Click <strong>Done</strong>, not the blue <strong>Move to Trash</strong>.</p>"),
             step("Allow it, once", "<p>Open <strong>System Settings</strong> and choose <strong>Privacy &amp; Security</strong>. Scroll down until you see the name of the file, and click <strong>Open Anyway</strong>. Enter your Mac password.</p>"
                 f'<p class="meta">Your Mac asks because the maker of a free plugin has not paid Apple for its yearly certificate. {only}</p>'),
             step("Install it", "<p>Click <strong>Continue</strong>, then <strong>Install</strong>. Everything goes to the right place by itself.</p>")]
