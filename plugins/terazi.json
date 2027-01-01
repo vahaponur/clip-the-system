@@ -42,22 +42,22 @@
   ],
   "license": "GNU AGPL, version 3",
   "release": {
-    "version": "1.0.1",
+    "version": "1.0.2",
     "files": {
-      "linux": {
-        "url": "https://github.com/vahaponur/Terazi/releases/download/v1.0.1/Terazi-1.0.1-Linux-x64.tar.gz",
-        "bytes": 9766946,
-        "sha256": "7bb22d6e233bdfbb419fd582021cad4f893b078e56701b869d3c96fb522c53cc"
-      },
       "mac": {
-        "url": "https://github.com/vahaponur/Terazi/releases/download/v1.0.1/Terazi-1.0.1-macOS-universal.zip",
-        "bytes": 24480091,
-        "sha256": "d429f2d33faad4cbe31a29cb3b2a6a55454821a5380905388b2446f2c228ca9b"
+        "url": "https://github.com/vahaponur/Terazi/releases/download/v1.0.2/Terazi-1.0.2-macOS-installer.pkg",
+        "bytes": 16208918,
+        "sha256": "e0d37a1625043b5f1b268becdc3cf0b8404ffc1b356265c9fa60f5e8a71c0844"
       },
       "win": {
-        "url": "https://github.com/vahaponur/Terazi/releases/download/v1.0.1/Terazi-1.0.1-Windows-x64.zip",
-        "bytes": 8490745,
-        "sha256": "c540e52788833d439b1ee9b0f6ce332c243de885ed9ec11151f43f36c01a464e"
+        "url": "https://github.com/vahaponur/Terazi/releases/download/v1.0.2/Terazi-1.0.2-Windows-installer.exe",
+        "bytes": 5106034,
+        "sha256": "7a3e24f0d3ba9b7278753269d325e762bbda0c8260a705b3cb3156f939063bd2"
+      },
+      "linux": {
+        "url": "https://github.com/vahaponur/Terazi/releases/download/v1.0.2/Terazi-1.0.2-Linux-x64.tar.gz",
+        "bytes": 9766344,
+        "sha256": "c100a1ba88674f057163a241c7cec8fc54fae01897ce3c171bc6b7576ac1be41"
       }
     }
   },

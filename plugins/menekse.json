@@ -54,22 +54,22 @@
   "license": "GNU AGPL, version 3",
   "notice": "Menekşe is an independent project. Roland and TB-303 are trademarks of their owner, who has no connection with Menekşe and has not endorsed it.",
   "release": {
-    "version": "3.0.1",
+    "version": "3.0.2",
     "files": {
-      "linux": {
-        "url": "https://github.com/vahaponur/Menekse/releases/download/v3.0.1/Menekse-3.0.1-Linux-x64.tar.gz",
-        "bytes": 10052393,
-        "sha256": "9e092d6d6d685e2fbb9235d4479eb5f425ba030865ba66e2561f17c56e8b5ee8"
-      },
       "mac": {
-        "url": "https://github.com/vahaponur/Menekse/releases/download/v3.0.1/Menekse-3.0.1-macOS-universal.zip",
-        "bytes": 13584032,
-        "sha256": "46a3889cd2ee0c93a3c3f70181cec0db95acb1bc535e47b81dcfb5309ee438ba"
+        "url": "https://github.com/vahaponur/Menekse/releases/download/v3.0.2/Menekse-3.0.2-macOS-installer.pkg",
+        "bytes": 13577568,
+        "sha256": "e31ac0f50875bc2aa26853e980255a0b593b831025187f1437dd4d2a94187cfe"
       },
       "win": {
-        "url": "https://github.com/vahaponur/Menekse/releases/download/v3.0.1/Menekse-3.0.1-Windows-x64.zip",
-        "bytes": 8511647,
-        "sha256": "32878bff631ab59193672e55d5096656832f51d35d56ec1d2dd0e778793c29c7"
+        "url": "https://github.com/vahaponur/Menekse/releases/download/v3.0.2/Menekse-3.0.2-Windows-installer.exe",
+        "bytes": 7943124,
+        "sha256": "b994d4704adabb12a83d86e43497db7a553ee8991ae07bef07e7e237f074e491"
+      },
+      "linux": {
+        "url": "https://github.com/vahaponur/Menekse/releases/download/v3.0.2/Menekse-3.0.2-Linux-x64.tar.gz",
+        "bytes": 10052396,
+        "sha256": "e779589f1077bff94455e67356abbe0576d4fa24f66d36d765a3f01cabd2e436"
       }
     }
   },
